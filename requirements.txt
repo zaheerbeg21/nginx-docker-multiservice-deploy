@@ -1,0 +1,11 @@
+# Odoo custom addon dependencies
+python-ldap
+paramiko
+openpyxl
+num2words
+qrcode
+Pillow
+python-docx
+boto3
+python-dotenv
+geopy

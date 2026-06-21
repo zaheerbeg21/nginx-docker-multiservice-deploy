@@ -1,0 +1,57 @@
+version: "3.8"
+
+services:
+  odoo:
+    build: .
+    container_name: odoo
+    restart: always
+    environment:
+      - ODOO_RC=/etc/odoo/odoo.conf
+    volumes:
+      - ./filestore:/var/lib/odoo
+      - ./logs:/var/log/odoo
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8069}
+    networks:
+      - app-network
+
+  gps-api:
+    build:
+      context: ./gps-api
+      dockerfile: Dockerfile
+    container_name: gps-api
+    restart: always
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - app-network
+
+  offline-attendance:
+    build:
+      context: ./offline-attendance
+      dockerfile: Dockerfile
+    container_name: offline-attendance
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  filestore:
+  logs:
