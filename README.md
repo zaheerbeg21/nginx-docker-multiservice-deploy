@@ -1,4 +1,5 @@
 # nginx-docker-multiservice-deploy
+<<<<<<< HEAD
 
 > Enterprise workforce management platform with **4 Dockerized microservices** behind **Nginx reverse proxy** with SSL/TLS termination. Deployed on-premise for a Fortune 500 manufacturing client in the Middle East.
 
@@ -181,3 +182,4 @@ sudo cp nginx.conf /etc/nginx/sites-available/app
 sudo nginx -t && sudo systemctl reload nginx
 ./scripts/setup_cron.sh
 ```
+=======
